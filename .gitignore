@@ -1,0 +1,16 @@
+# secrets: never commit
+api_key
+client.json
+token.json
+*.env
+keystore.properties
+*.keystore
+*.jks
+# build output
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+__pycache__/
+release/*.apk

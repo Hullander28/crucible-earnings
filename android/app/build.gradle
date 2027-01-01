@@ -1,0 +1,49 @@
+plugins { id "com.android.application" }
+def keyProps = new Properties()
+def keyFile = new File("/workspace/play_keys/keystore.properties")
+if (keyFile.exists()) keyFile.withInputStream { keyProps.load(it) }
+// Personal sideloaded app: backend URL and API key are baked in from a local file outside git.
+def earnProps = new Properties()
+def earnKeyFile = new File("/workspace/admob_widget/api_key")
+def apiKey = earnKeyFile.exists() ? earnKeyFile.text.trim() : ""
+android {
+    namespace "com.crucibleworks.earnings"
+    compileSdk 36
+    defaultConfig {
+        applicationId "com.crucibleworks.earnings"
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+        buildConfigField "String", "BACKEND_URL", "\"https://crucible-earnings.fly.dev/api/earnings\""
+        buildConfigField "String", "API_KEY", "\"" + apiKey + "\""
+    }
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        release {
+            if (keyFile.exists()) {
+                storeFile file(keyProps["storeFile"])
+                storePassword keyProps["storePassword"]
+                keyAlias keyProps["keyAlias"]
+                keyPassword keyProps["keyPassword"]
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+    testOptions { unitTests { includeAndroidResources = true } }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+dependencies {
+    implementation "androidx.work:work-runtime:2.10.0"
+    testImplementation "junit:junit:4.13.2"
+    testImplementation "org.robolectric:robolectric:4.14.1"
+    testImplementation "androidx.work:work-testing:2.10.0"
+}

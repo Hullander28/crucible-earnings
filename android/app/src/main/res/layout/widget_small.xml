@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp" android:background="@drawable/widget_bg">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="CRUCIBLE EARNINGS" android:textColor="#FF8A3D" android:textSize="10sp" android:textStyle="bold" android:letterSpacing="0.1" android:maxLines="1"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center_vertical">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="TODAY" android:textColor="#9AA3B5" android:textSize="10sp" android:letterSpacing="0.08" android:maxLines="1"/>
+<TextView android:id="@+id/s_today" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="--" android:textColor="#FFFFFF" android:textSize="26sp" android:textStyle="bold" android:maxLines="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="14sp" android:autoSizeMaxTextSize="26sp"/>
+<TextView android:layout_width="match_parent" android:layout_height="6dp"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="THIS MONTH" android:textColor="#9AA3B5" android:textSize="10sp" android:letterSpacing="0.08" android:maxLines="1"/>
+<TextView android:id="@+id/s_month" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="--" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" android:maxLines="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="12sp" android:autoSizeMaxTextSize="20sp"/>
+</LinearLayout>
+<TextView android:id="@+id/s_updated" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textColor="#9AA3B5" android:textSize="9sp" android:maxLines="1"/>
+</LinearLayout>
